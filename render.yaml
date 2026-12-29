@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: kartaxease
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.0
+      # Set ONE of the SMS providers below in Render Dashboard -> Environment
+      # so every non-demo user receives a real SMS OTP on their phone:
+      - key: FAST2SMS_API_KEY
+        sync: false
+      - key: TWOFACTOR_API_KEY
+        sync: false
+      - key: TWILIO_ACCOUNT_SID
+        sync: false
+      - key: TWILIO_AUTH_TOKEN
+        sync: false
+      - key: TWILIO_FROM_NUMBER
+        sync: false

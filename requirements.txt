@@ -1,0 +1,2 @@
+# KarTaxEase uses only Python's built-in standard library.
+# This file lets Render detect this project as a Python Web Service.
