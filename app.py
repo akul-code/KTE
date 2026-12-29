@@ -750,7 +750,7 @@ class KarTaxHandler(BaseHTTPRequestHandler):
             existing_hash = row["aadhaar_hash"] if row else ""            
             existing_masked = row["aadhaar_masked"] if row else ""
             entered_hash = hash_aadhaar(aadhaar_raw)
-             is_demo = phone in ("9876543210", "9845012345")
+            is_demo = phone in ("9876543210", "9845012345")
             
             if not is_demo and existing_hash and existing_hash != entered_hash:
                 conn.close()
