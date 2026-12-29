@@ -751,6 +751,7 @@ class KarTaxHandler(BaseHTTPRequestHandler):
             existing_masked = row["aadhaar_masked"] if row else ""
             entered_hash = hash_aadhaar(aadhaar_raw)
              is_demo = phone in ("9876543210", "9845012345")
+            
             if not is_demo and existing_hash and existing_hash != entered_hash:
                 conn.close()
                 return self._send_json(
@@ -830,6 +831,7 @@ class KarTaxHandler(BaseHTTPRequestHandler):
                 "SELECT profile_unlocked_until FROM sessions WHERE token = ?", (token,)
             ).fetchone()
             unlock_str = sess["profile_unlocked_until"] if sess else ""
+            
             if not unlock_str or datetime.fromisoformat(unlock_str) < datetime.now():
                 conn.close()
                 return self._send_json(
