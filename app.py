@@ -412,6 +412,14 @@ class KarTaxHandler(BaseHTTPRequestHandler):
         full_path = os.path.join(STATIC_DIR, safe_path)
         if not full_path.startswith(STATIC_DIR) or not os.path.isfile(full_path):
             full_path = os.path.join(STATIC_DIR, "index.html")
+        if not os.path.isfile(full_path):
+            return self._send_json(
+                {
+                    "error": "Frontend files missing on server.",
+                    "detail": f"Expected static/index.html at {full_path}. Please make sure the static/ folder is pushed to GitHub.",
+                },
+                404,
+            )
         mime, _ = mimetypes.guess_type(full_path)
         if full_path.endswith(".js"):
             mime = "application/javascript; charset=utf-8"
