@@ -23,13 +23,18 @@ DB_PATH = os.environ.get(
 )
 
 
-def hash_aadhaar(aadhaar_digits: str) -> str:
-    return hashlib.sha256(aadhaar_digits.encode("utf-8")).hexdigest()
+def hash_aadhaar(aadhaar_number: str) -> str:
+    """Return a SHA-256 hash of a normalized identifier without storing raw digits."""
+    cleaned = "".join(ch for ch in str(aadhaar_number) if ch.isdigit())
+    return hashlib.sha256(cleaned.encode("utf-8")).hexdigest()
 
 
-def mask_aadhaar(aadhaar_digits: str) -> str:
-    return f"XXXX-XXXX-{aadhaar_digits[-4:]}"
-
+def mask_aadhaar(aadhaar_number: str) -> str:
+    """Return a masked display string showing only the last 4 characters."""
+    cleaned = "".join(ch for ch in str(aadhaar_number) if ch.isdigit())
+    if len(cleaned) < 4:
+        return "XXXX-XXXX-XXXX"
+    return f"XXXX-XXXX-{cleaned[-4:]}"
 
 def get_conn():
     conn = sqlite3.connect(DB_PATH)
