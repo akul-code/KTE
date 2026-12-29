@@ -424,7 +424,7 @@ class KarTaxHandler(BaseHTTPRequestHandler):
         self.send_response(200)
         self.send_header("Content-Type", mime or "application/octet-stream")
         self.send_header("Content-Length", str(len(data)))
-        self.end_headers()
+        self.end_headers("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0")
         self.wfile.write(data)
 
     def _build_bootstrap(self, user):
