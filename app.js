@@ -2072,10 +2072,7 @@ function renderProfile() {
   if (!container || !state.data) return;
   const u = state.data.user;
   const unlocked = state.profileUnlocked;
-  const aadhaarBadge = u.aadhaar_masked
-    ? `<span class="pill-badge green">🛡️ ${esc(t("profileAadhaarLinked"))}: ${esc(u.aadhaar_masked)}</span>`
-    : `<span class="pill-badge amber">${esc(t("profileAadhaarNotLinked"))}</span>`;
-
+ 
   const disabledAttr = unlocked ? "" : 'disabled style="background:var(--surface-alt);color:var(--muted);"';
 
   container.innerHTML = `
@@ -2093,7 +2090,6 @@ function renderProfile() {
             ${unlocked ? "🔓 " + esc(t("profileUnlockedBadge")) : "🔒 " + esc(t("profileLockedBadge"))}
           </span>
         </div>
-        <div style="margin-bottom:12px;">${aadhaarBadge}</div>
 
         <div class="field">
           <label>${esc(t("profileFullName"))}</label>
