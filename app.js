@@ -2140,10 +2140,11 @@ function renderProfile() {
 
           <div class="field">
             <label>${esc(t("profileAadhaarLabel"))}</label>
-            <input class="input" id="profAadhaar" type="password" inputmode="numeric" maxlength="14"
-                   value="${esc(state.profileAadhaarInput)}"
+            <input class="input" id="profAadhaar" type="text" inputmode="numeric" maxlength="14"
+                  value="${esc(formatAadhaarString(state.profileAadhaarInput))}"
                    placeholder="${esc(t("profileAadhaarPlaceholder"))}"
-                   ${unlocked ? "disabled" : ""} />
+                   oninput="formatAadhaarInput(this)"
+                                      ${unlocked ? "disabled" : ""} />
           </div>
 
           <div class="field">
@@ -2187,10 +2188,20 @@ function renderProfile() {
   `;
 }
 
+function formatAadhaarString(raw) {
+  const digits = String(raw || "").replace(/\D/g, "").slice(0, 12);
+  return digits.replace(/(\d{4})(?=\d)/g, "$1 ");
+}
+function formatAadhaarInput(el) {
+  const formatted = formatAadhaarString(el.value);
+  el.value = formatted;
+  state.profileAadhaarInput = formatted;
+}
+
 async function sendProfileOtp() {
   const aadhaar = (document.getElementById("profAadhaar")?.value || "").replace(/\D/g, "");
   const linked_phone = (document.getElementById("profLinkedPhone")?.value || "").replace(/\D/g, "");
-  state.profileAadhaarInput = aadhaar;
+  state.profileAadhaarInput = formatAadhaarString(aadhaar);
   state.profileLinkedPhoneInput = linked_phone;
 
   if (aadhaar.length !== 12) {
@@ -2221,9 +2232,10 @@ async function sendProfileOtp() {
   }
 }
 
+
 async function verifyProfileOtp() {
   const otp = (document.getElementById("profOtp")?.value || "").trim();
-  const aadhaar = state.profileAadhaarInput;
+  const aadhaar = (state.profileAadhaarInput || "").replace(/\D/g, "");
   if (otp.length !== 6) {
     showToast("Please enter the 6-digit OTP.", "error");
     return;
