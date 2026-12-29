@@ -2074,13 +2074,11 @@ function renderProfile() {
   const unlocked = state.profileUnlocked;
  
   const disabledAttr = unlocked ? "" : 'disabled style="background:var(--surface-alt);color:var(--muted);"';
-
   container.innerHTML = `
     <div class="page-header">
       <h1>👤 ${esc(t("profileTitle"))}</h1>
       <p>${esc(t("profileSubtitle"))}</p>
     </div>
-
     <div class="grid-2">
       <!-- LEFT CARD: PROFILE FIELDS (Locked until Aadhaar + Linked Phone + OTP verified) -->
       <div class="card">
@@ -2090,7 +2088,7 @@ function renderProfile() {
             ${unlocked ? "🔓 " + esc(t("profileUnlockedBadge")) : "🔒 " + esc(t("profileLockedBadge"))}
           </span>
         </div>
-
+        
         <div class="field">
           <label>${esc(t("profileFullName"))}</label>
           <input class="input" id="profName" value="${esc(u.name || "")}" ${disabledAttr} />
